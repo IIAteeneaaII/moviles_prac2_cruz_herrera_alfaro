@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla de Registro de Usuario -->
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -39,7 +40,7 @@
             android:textColor="@color/purple_light"
             android:layout_marginBottom="28dp" />
 
-        <!-- Card del formulario -->
+        <!-- Tarjeta del formulario -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -48,28 +49,49 @@
             android:padding="24dp"
             android:elevation="4dp">
 
+            <!-- Campo: Nombre completo -->
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Nombre de usuario"
+                android:hint="Nombre completo"
                 android:layout_marginBottom="16dp"
                 app:boxStrokeColor="@color/pink_accent"
                 app:hintTextColor="@color/pink_accent">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etRegUsername"
+                    android:id="@+id/etRegNombre"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="text" />
+                    android:inputType="textPersonName"
+                    android:imeOptions="actionNext" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- Campo: Correo electrónico -->
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Contraseña"
-                android:layout_marginBottom="24dp"
+                android:hint="Correo electrónico"
+                android:layout_marginBottom="16dp"
+                app:boxStrokeColor="@color/pink_accent"
+                app:hintTextColor="@color/pink_accent">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etRegEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress"
+                    android:imeOptions="actionNext" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Campo: Contraseña -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Contraseña (mínimo 6 caracteres)"
+                android:layout_marginBottom="16dp"
                 app:passwordToggleEnabled="true"
                 app:boxStrokeColor="@color/pink_accent"
                 app:hintTextColor="@color/pink_accent">
@@ -78,9 +100,39 @@
                     android:id="@+id/etRegPassword"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPassword" />
+                    android:inputType="textPassword"
+                    android:imeOptions="actionNext" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- Campo: Confirmar contraseña -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Confirmar contraseña"
+                android:layout_marginBottom="16dp"
+                app:passwordToggleEnabled="true"
+                app:boxStrokeColor="@color/pink_accent"
+                app:hintTextColor="@color/pink_accent">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etRegConfirmPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPassword"
+                    android:imeOptions="actionDone" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Barra de progreso -->
+            <ProgressBar
+                android:id="@+id/progressBarReg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="gone"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Botón de registro -->
             <Button
                 android:id="@+id/btnRegister"
                 android:layout_width="match_parent"
@@ -91,7 +143,7 @@
 
         </LinearLayout>
 
-        <!-- Mensaje de estado -->
+        <!-- Mensaje de estado de la operación -->
         <TextView
             android:id="@+id/tvRegMessage"
             android:layout_width="wrap_content"

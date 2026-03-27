@@ -46,4 +46,8 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    // RecyclerView para la lista de tareas
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+    // DrawerLayout explícito (aunque viene con appcompat)
+    implementation("androidx.drawerlayout:drawerlayout:1.2.0")
 }

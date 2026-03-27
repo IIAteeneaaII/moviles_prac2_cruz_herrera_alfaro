@@ -1,3 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">TareaNo3</string>
+    <string name="app_name">Gestión de Tareas</string>
+    <string name="navigation_drawer_open">Abrir menú de navegación</string>
+    <string name="navigation_drawer_close">Cerrar menú de navegación</string>
+    <string name="nav_header_titulo">Gestión de Tareas</string>
+    <string name="nav_header_subtitulo">IPN — ESCOM</string>
 </resources>

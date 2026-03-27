@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Encabezado del menú de navegación lateral -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="180dp"
+    android:background="@color/purple_primary"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:gravity="bottom">
+
+    <!-- Emoji decorativo como ícono de la app -->
+    <TextView
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:text="✅"
+        android:textSize="32sp"
+        android:gravity="center"
+        android:layout_marginBottom="12dp" />
+
+    <!-- Nombre del usuario autenticado -->
+    <TextView
+        android:id="@+id/tvNavNombre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Invitado"
+        android:textColor="@android:color/white"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <!-- Email del usuario autenticado -->
+    <TextView
+        android:id="@+id/tvNavEmail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="@color/purple_light"
+        android:textSize="13sp"
+        android:layout_marginTop="2dp" />
+
+</LinearLayout>

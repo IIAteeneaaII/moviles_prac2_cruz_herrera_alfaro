@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menú del NavigationDrawer con las 4 secciones del proyecto -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+
+        <!-- Opción: Inicio de Sesión -->
+        <item
+            android:id="@+id/nav_login"
+            android:icon="@drawable/ic_nav_login"
+            android:title="Inicio de Sesión" />
+
+        <!-- Opción: Registro de Usuario -->
+        <item
+            android:id="@+id/nav_register"
+            android:icon="@drawable/ic_nav_register"
+            android:title="Registro de Usuario" />
+
+        <!-- Opción: Operaciones CRUD -->
+        <item
+            android:id="@+id/nav_tareas"
+            android:icon="@drawable/ic_nav_tasks"
+            android:title="Mis Tareas (CRUD)" />
+
+    </group>
+
+    <!-- Sección de Cuenta -->
+    <item android:title="Cuenta">
+        <menu>
+            <item
+                android:id="@+id/nav_logout"
+                android:icon="@drawable/ic_nav_logout"
+                android:title="Cerrar Sesión" />
+        </menu>
+    </item>
+
+</menu>

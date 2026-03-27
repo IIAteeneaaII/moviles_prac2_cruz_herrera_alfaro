@@ -1,124 +1,176 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<!-- DrawerLayout: contenedor raíz del menú de navegación desplegable -->
+<androidx.drawerlayout.widget.DrawerLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/drawerLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_soft"
-    android:fillViewport="true">
+    android:fitsSystemWindows="true">
 
+    <!-- ===== Contenido principal ===== -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:padding="32dp">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <!-- Encabezado decorativo -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="✨"
-            android:textSize="48sp"
-            android:layout_marginBottom="4dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Bienvenida"
-            android:textSize="30sp"
-            android:textStyle="bold"
-            android:textColor="@color/purple_primary"
-            android:layout_marginBottom="4dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Inicia sesión para continuar 🌸"
-            android:textSize="14sp"
-            android:textColor="@color/purple_light"
-            android:layout_marginBottom="8dp" />
-
-        <!-- Estado de la API -->
-        <TextView
-            android:id="@+id/tvApiStatus"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Verificando conexión con el servidor..."
-            android:textSize="12sp"
-            android:textColor="#888888"
-            android:layout_marginBottom="24dp" />
-
-        <!-- Card del formulario -->
-        <LinearLayout
+        <!-- Barra de herramientas con el ícono de hamburguesa -->
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/card_background"
-            android:padding="24dp"
-            android:elevation="4dp">
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/purple_primary"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+            app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+            app:title="Gestión de Tareas" />
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        <!-- Formulario de inicio de sesión -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/background_soft"
+            android:fillViewport="true">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Usuario"
-                android:layout_marginBottom="16dp"
-                app:boxStrokeColor="@color/purple_primary"
-                app:hintTextColor="@color/purple_primary">
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="32dp">
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etUsername"
+                <!-- Encabezado decorativo -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="✨"
+                    android:textSize="48sp"
+                    android:layout_marginBottom="4dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Bienvenida"
+                    android:textSize="30sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/purple_primary"
+                    android:layout_marginBottom="4dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Inicia sesión para continuar 🌸"
+                    android:textSize="14sp"
+                    android:textColor="@color/purple_light"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- Indicador de estado del servidor -->
+                <TextView
+                    android:id="@+id/tvApiStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Verificando conexión con el servidor..."
+                    android:textSize="12sp"
+                    android:textColor="#888888"
+                    android:layout_marginBottom="24dp" />
+
+                <!-- Tarjeta del formulario -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="text" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:orientation="vertical"
+                    android:background="@drawable/card_background"
+                    android:padding="24dp"
+                    android:elevation="4dp">
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Contraseña"
-                android:layout_marginBottom="24dp"
-                app:passwordToggleEnabled="true"
-                app:boxStrokeColor="@color/purple_primary"
-                app:hintTextColor="@color/purple_primary">
+                    <!-- Campo de correo electrónico -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Correo electrónico"
+                        android:layout_marginBottom="16dp"
+                        app:boxStrokeColor="@color/purple_primary"
+                        app:hintTextColor="@color/purple_primary">
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etPassword"
-                    android:layout_width="match_parent"
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etEmail"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textEmailAddress"
+                            android:imeOptions="actionNext" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Campo de contraseña -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Contraseña"
+                        android:layout_marginBottom="8dp"
+                        app:passwordToggleEnabled="true"
+                        app:boxStrokeColor="@color/purple_primary"
+                        app:hintTextColor="@color/purple_primary">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etPassword"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textPassword"
+                            android:imeOptions="actionDone" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Barra de progreso (visible durante la llamada HTTP) -->
+                    <ProgressBar
+                        android:id="@+id/progressBar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:visibility="gone"
+                        android:layout_marginBottom="8dp" />
+
+                    <!-- Botón principal de inicio de sesión -->
+                    <Button
+                        android:id="@+id/btnLogin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Iniciar Sesión 💜"
+                        android:textColor="@color/white"
+                        android:backgroundTint="@color/purple_primary"
+                        android:layout_marginBottom="12dp" />
+
+                    <!-- Enlace a la pantalla de registro -->
+                    <Button
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:id="@+id/btnGoToRegister"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="¿No tienes cuenta? Regístrate 🌷"
+                        android:textColor="@color/pink_accent" />
+
+                </LinearLayout>
+
+                <!-- Mensaje de estado de la operación -->
+                <TextView
+                    android:id="@+id/tvMessage"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:inputType="textPassword" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:text=""
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="16dp" />
 
-            <Button
-                android:id="@+id/btnLogin"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Iniciar Sesión 💜"
-                android:textColor="@color/white"
-                android:backgroundTint="@color/purple_primary"
-                android:layout_marginBottom="12dp" />
-
-            <Button
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:id="@+id/btnGoToRegister"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="¿No tienes cuenta? Regístrate 🌷"
-                android:textColor="@color/pink_accent" />
-
-        </LinearLayout>
-
-        <!-- Mensaje de estado -->
-        <TextView
-            android:id="@+id/tvMessage"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text=""
-            android:textSize="13sp"
-            android:textStyle="bold"
-            android:layout_marginTop="16dp" />
-
+            </LinearLayout>
+        </ScrollView>
     </LinearLayout>
-</ScrollView>
+
+    <!-- ===== Menú lateral (NavigationDrawer) ===== -->
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/navigationView"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:fitsSystemWindows="true"
+        app:headerLayout="@layout/nav_header"
+        app:menu="@menu/nav_menu" />
+
+</androidx.drawerlayout.widget.DrawerLayout>

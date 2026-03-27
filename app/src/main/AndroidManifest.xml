@@ -14,21 +14,30 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TareaNo3"
         android:usesCleartextTraffic="true">
-        <activity
-            android:name=".RegisterActivity"
-            android:exported="false" />
-        <activity
-            android:name=".WelcomeActivity"
-            android:exported="false" />
+        <!-- Activity principal: login + NavigationDrawer -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Registro de usuario -->
+        <activity
+            android:name=".RegisterActivity"
+            android:exported="false" />
+
+        <!-- Pantalla de bienvenida (práctica anterior) -->
+        <activity
+            android:name=".WelcomeActivity"
+            android:exported="false" />
+
+        <!-- CRUD completo de tareas -->
+        <activity
+            android:name=".TareasActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
