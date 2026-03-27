@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta rosa & morado -->
+    <color name="purple_primary">#9C27B0</color>
+    <color name="purple_dark">#6A0080</color>
+    <color name="purple_light">#CE93D8</color>
+    <color name="pink_accent">#E91E8C</color>
+    <color name="pink_light">#FCE4EC</color>
+    <color name="background_soft">#FDF0FF</color>
+    <color name="card_bg">#FFFFFFFF</color>
+    <color name="text_hint">#CE93D8</color>
+    <color name="success_green">#4CAF50</color>
+    <color name="error_red">#E53935</color>
+</resources>
